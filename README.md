@@ -31,7 +31,7 @@ Example nginx vhost:
 ```nginx
 server {
     server_name japanre.adriencarpentier.com;
-    root /var/www/japanre/build;
+    root /var/www/japanre;
     index index.html;
     location / {
         try_files $uri /index.html;

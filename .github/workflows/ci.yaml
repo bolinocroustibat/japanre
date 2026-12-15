@@ -55,7 +55,7 @@ jobs:
 
       - name: Install dependencies with bun
         shell: bash
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Build for prod with bun
         shell: bash
@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
             : Copy build to server with rsync
-            rsync -avz --exclude '.git' --chown=github:www-data --chmod=Dg=rwx,Fg=rwx ./build/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SERVER_PATH }} # We set directory (D) and files (F) permission for group www-data to rwx so that the same users can overwrite later
+            rsync -avz --delete-after --exclude '.git' --chown=github:www-data --chmod=Dg=rwx,Fg=rwx ./build/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SERVER_PATH }} # We set directory (D) and files (F) permission for group www-data to rwx so that the same users can overwrite later
 
       - name: Relaunch nginx on server
         uses: appleboy/ssh-action@v1.2.5
