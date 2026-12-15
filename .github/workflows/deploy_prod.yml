@@ -14,7 +14,7 @@ jobs:
     steps:
 
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - uses: oven-sh/setup-bun@v2
         name: Install Bun
@@ -47,7 +47,7 @@ jobs:
             rsync -avz --exclude '.git' --chown=github:www-data --chmod=Dg=rwx,Fg=rwx ./build/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SERVER_PATH }} # We set directory (D) and files (F) permission for group www-data to rwx so that the same users can overwrite later
 
       - name: Relaunch nginx on server
-        uses: appleboy/ssh-action@master
+        uses: appleboy/ssh-action@v1.2.5
         with:
             host: ${{ secrets.SSH_HOST }}
             username: ${{ secrets.SSH_USER }}
